@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/records/{recordId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['kind', 'data', 'deleted', 'revision', 'updatedAt', 'sourceDeviceId'])
+        && (!('sourceDeviceId' in request.resource.data) ||
+          (request.resource.data.sourceDeviceId is string && request.resource.data.sourceDeviceId.size() <= 128))
+        && request.resource.data.kind in ['prayer_records', 'quran_records', 'tahajjud_records', 'goals']
+        && request.resource.data.data is map
+        && request.resource.data.deleted is bool
+        && request.resource.data.revision is string
+        && request.resource.data.updatedAt == request.time;
+      // Deletions are tombstones so offline devices also learn about them.
+      allow delete: if false;
+    }
+    match /users/{uid}/devices/{deviceId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['token', 'updatedAt'])
+        && request.resource.data.token is string
+        && request.resource.data.token.size() > 0
+        && request.resource.data.token.size() <= 4096
+        && request.resource.data.updatedAt == request.time;
+    }
+    // Server-only receipts prevent repeated processing of the same event.
+    match /pushEvents/{eventId} { allow read, write: if false; }
+  }
+}
