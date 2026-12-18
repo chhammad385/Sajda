@@ -15,7 +15,6 @@ import '../../state/providers.dart';
 import '../widgets/prayer_tile.dart';
 import '../widgets/tracker_sheets.dart';
 import '../widgets/ui.dart';
-import 'streak_card.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -122,8 +121,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               const SizedBox(height: AppSpacing.md),
               _ReportShortcut(onTap: () => context.go('/?tab=reports')),
-              const SizedBox(height: AppSpacing.md),
-              const StreakCard(),
             ],
           ),
         ),

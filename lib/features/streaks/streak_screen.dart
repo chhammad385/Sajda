@@ -16,7 +16,9 @@ const _pending = Color(0xFFE58A36);
 const _lost = Color(0xFFB94A48);
 
 class StreakScreen extends ConsumerStatefulWidget {
-  const StreakScreen({super.key});
+  const StreakScreen({super.key, this.onSeeHistory});
+
+  final VoidCallback? onSeeHistory;
 
   @override
   ConsumerState<StreakScreen> createState() => _StreakScreenState();
@@ -58,6 +60,7 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
     final tahajjud = ref.watch(tahajjudStreakProvider).value;
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: const Text('Streaks', style: AppText.title),
         centerTitle: true,
         actions: [
@@ -113,7 +116,8 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
                             'YOUR ROUTINE',
                             'Daily Prayers',
                             trailing: TextButton(
-                              onPressed: () => context.go('/?tab=calendar'),
+                              onPressed: widget.onSeeHistory ??
+                                  () => context.go('/?tab=calendar'),
                               child: const Text('See history'),
                             ),
                           ),

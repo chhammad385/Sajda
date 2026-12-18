@@ -5,6 +5,7 @@ import 'home/home_screen.dart';
 import 'reflection/reflection_screen.dart';
 import 'reports/reports_screen.dart';
 import 'settings/settings_screen.dart';
+import 'streaks/streak_screen.dart';
 
 class RootShell extends StatefulWidget {
   final int initialTab;
@@ -17,14 +18,6 @@ class RootShell extends StatefulWidget {
 class _RootShellState extends State<RootShell> {
   late int _index = widget.initialTab;
 
-  static const _screens = [
-    HomeScreen(),
-    CalendarScreen(),
-    ReportsScreen(),
-    ReflectionScreen(),
-    SettingsScreen(),
-  ];
-
   @override
   void didUpdateWidget(RootShell old) {
     super.didUpdateWidget(old);
@@ -36,7 +29,17 @@ class _RootShellState extends State<RootShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(index: _index, children: _screens),
+      body: IndexedStack(
+        index: _index,
+        children: [
+          const HomeScreen(),
+          const CalendarScreen(),
+          const ReportsScreen(),
+          const ReflectionScreen(),
+          StreakScreen(onSeeHistory: () => setState(() => _index = 1)),
+          const SettingsScreen(),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
@@ -57,6 +60,10 @@ class _RootShellState extends State<RootShell> {
               icon: Icon(Icons.self_improvement_outlined),
               selectedIcon: Icon(Icons.self_improvement),
               label: 'Reflection'),
+          NavigationDestination(
+              icon: Icon(Icons.local_fire_department_outlined),
+              selectedIcon: Icon(Icons.local_fire_department),
+              label: 'Streaks'),
           NavigationDestination(
               icon: Icon(Icons.settings_outlined),
               selectedIcon: Icon(Icons.settings),

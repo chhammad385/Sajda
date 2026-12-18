@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'core/theme.dart';
 import 'features/auth/auth_gate.dart';
 import 'features/root_shell.dart';
-import 'features/streaks/streak_screen.dart';
 import 'features/day/day_detail_screen.dart';
 import 'features/settings/location_settings_screen.dart';
 import 'features/settings/notification_settings_screen.dart';
@@ -23,7 +22,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: '/streaks',
-        builder: (context, state) => const StreakScreen(),
+        redirect: (context, state) => '/?tab=streaks',
       ),
       GoRoute(
         path: '/',
@@ -65,8 +64,10 @@ int _tabIndex(String? tab) {
       return 2;
     case 'reflection':
       return 3;
-    case 'settings':
+    case 'streaks':
       return 4;
+    case 'settings':
+      return 5;
     default:
       return 0;
   }
